@@ -39,10 +39,6 @@
   },
   "jours": [
     {
-      "date": "2026-11-14",
-      "libelle": "Messe anticipée du dimanche"
-    },
-    {
       "date": "2026-11-15",
       "libelle": "33e dimanche du temps ordinaire"
     },
@@ -52,12 +48,6 @@
     }
   ],
   "messes": [
-    {
-      "date": "2026-11-14",
-      "heure": "18:30",
-      "lieu": "Sens-de-Bretagne",
-      "intentions": []
-    },
     {
       "date": "2026-11-15",
       "heure": "09:00",

@@ -12,3 +12,4 @@
 | 2026-11-11 | no-reply@accounts.google.com | Google a mis à jour vos paramètres | Notification automatique écartée, marquée traitée ; aucune modification du site (rien de périmé) |
 | 2026-11-12 | (automatique) | Aucun message | Purge : messe de commémoration de l'Armistice du 11/11 à Sens-de-Bretagne (messe et événement) et jour liturgique du 11/11 retirés |
 | 2026-11-14 | noreply@github.com | [GitHub] Claude is requesting updated permissions | Notification automatique écartée, marquée traitée ; aucune purge, accueil reconstruit (fenêtre des prochaines messes étendue au 21/11) |
+| 2026-11-15 | (automatique) | Aucun message | Purge : messe anticipée du 14/11 à Sens-de-Bretagne et jour liturgique du 14/11 retirés |
