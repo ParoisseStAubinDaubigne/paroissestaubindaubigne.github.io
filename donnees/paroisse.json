@@ -39,27 +39,11 @@
   },
   "jours": [
     {
-      "date": "2026-11-15",
-      "libelle": "33e dimanche du temps ordinaire"
-    },
-    {
       "date": "2026-11-21",
       "libelle": "Messe anticipée du Christ Roi de l'univers"
     }
   ],
   "messes": [
-    {
-      "date": "2026-11-15",
-      "heure": "09:00",
-      "lieu": "Gahard",
-      "intentions": []
-    },
-    {
-      "date": "2026-11-15",
-      "heure": "10:30",
-      "lieu": "Saint-Aubin-d'Aubigné",
-      "intentions": []
-    },
     {
       "date": "2026-11-21",
       "heure": "18:30",
