@@ -1,0 +1,17 @@
+Options -Indexes
+DirectoryIndex index.php
+<FilesMatch "^(lib|courrier)\.php$|\.(json|md|sql|lock|txt)$">
+    Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+    Header set X-Frame-Options "DENY"
+    Header set X-Content-Type-Options "nosniff"
+    Header set Referrer-Policy "same-origin"
+</IfModule>
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+RewriteRule ^(prive|\.git)(/|$) - [F,L]
+RewriteRule ^(messes|agenda|questions|vie-paroissiale|paroisse|contact|mentions)/?$ index.php?p=$1 [QSA,L]

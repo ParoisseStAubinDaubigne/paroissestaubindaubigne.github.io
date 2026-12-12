@@ -1,0 +1,3 @@
+/uploads/evenements/*
+!/uploads/evenements/.gitkeep
+/prive/config.php
