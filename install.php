@@ -90,13 +90,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'mail_desactive' => false, 'cron_cle' => jeton(),
     ];
     // La base doit être une base OVH interne : un tiers ne peut pas l'utiliser sans en connaître le mot de passe.
-    if (!preg_match('/^[a-z0-9-]+\.mysql\.db$/', $c['db_host'])) $erreurs[] = 'Serveur de base de données invalide (forme attendue : xxxx.mysql.db).';
+    if (!preg_match('/^([a-z0-9-]+\.mysql\.db|mysql\d+\.eu\d+(\.[a-z0-9.-]+)?)$/', $c['db_host'])) $erreurs[] = 'Serveur de base de données invalide (adresse indiquée par OVH attendue).';
     if (!filter_var($c['imap_user'], FILTER_VALIDATE_EMAIL)) $erreurs[] = 'Adresse de la boîte du site invalide.';
     if (!filter_var($v('admin_email'), FILTER_VALIDATE_EMAIL)) $erreurs[] = 'Adresse de l\'administrateur invalide.';
     if (mb_strlen((string)($_POST['admin_pass'] ?? '')) < 10) $erreurs[] = 'Le mot de passe de l\'administrateur doit compter au moins 10 caractères.';
     if (!$erreurs) {
         $GLOBALS['CFG'] = $c;
-        try { db(); } catch (Throwable $e) { $erreurs[] = 'Connexion à la base impossible : vérifier le serveur, le nom, l\'utilisateur et le mot de passe.'; }
+        try { db(); } catch (Throwable $e) {
+            $m = $e->getMessage();
+            $erreurs[] = 'Connexion à la base impossible (' . (str_contains($m, 'Access denied') ? 'mot de passe ou utilisateur refusé' : (str_contains($m, 'Unknown database') ? 'nom de la base inconnu' : 'serveur injoignable')) . ').';
+        }
     }
     if (!$erreurs && function_exists('imap_open')) {
         $mb = @imap_open('{' . $c['imap_host'] . ':993/imap/ssl}INBOX', $c['imap_user'], $c['imap_pass'], OP_READONLY, 1);
